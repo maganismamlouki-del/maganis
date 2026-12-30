@@ -1,0 +1,26 @@
+name: Windows Cloud RDP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cloud-pc:
+    runs-on: windows-2022
+    timeout-minutes: 350
+
+    steps:
+      - name: Check Windows System
+        run: |
+          Write-Host "Windows Cloud PC Ready"
+          systeminfo
+          
+      - name: Check Remote Desktop
+        run: |
+          Get-Service TermService
+          Get-NetFirewallRule -DisplayGroup "Remote Desktop" |
+            Select-Object DisplayName, Enabled
+          
+      - name: Check Graphics
+        run: |
+          Get-CimInstance Win32_VideoController |
+            Select-Object Name, DriverVersion
